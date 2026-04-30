@@ -1,0 +1,311 @@
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+       
+    <script type="text/javascript">
+      // PLACE YOUR API KEY HERE
+      var apiKey = "yoursecretapikey";
+      
+      // DO NOT CHANGE
+      var baseURL = "https://api-na.hosted.exlibrisgroup.com/";
+
+      // LOAD GOOGLE CHARTS
+        google.charts.load('current', {'packages':['corechart']});
+          google.charts.setOnLoadCallback(startDrawing);
+
+          /* GET RESULTS FROM THE ANALYTICS API AND EMBED THE CHART IN THE WEBPAGE
+          
+          INPUT PARAMETERS
+          ================
+            * path: the Analytics report path taken directly from the Alma Analytics environment URL
+            * tableName: the DIV element in your webpage
+            * tableStyle:
+              1: pie chart
+              2: column chart
+              3: area chart
+              4: bar chart
+            * nameColumn: the API XML column in which the key is found
+            * dataColumn: the API XML column in which the values are found
+            * tableProperties:
+              title: name to be displayed as the chart title
+           nameColumnTitle: key title
+           dataColumnTitle: value title
+          
+        Note that both the chart height and width are fixed values, currently set to 500 and 400 respectively.
+          */
+      function getResults(path, tableName, tableStyle, nameColumn, dataColumn, tableProperties) {
+            
+        var urllink = baseURL + "almaws/v1/analytics/reports?path=" + path + "&limit=1000&apikey=" + apiKey;
+      
+        $.ajax({
+          type: "GET",
+          dataType: "xml",
+          url: urllink,
+          
+            success: function(analyticsData, textStatus, jqXHR) {
+        
+    
+            var data = new google.visualization.DataTable();
+                data.addColumn("string", tableProperties.nameColumnTitle);
+            data.addColumn("number", tableProperties.dataColumnTitle);
+            data.addColumn({type:'string', role:'annotation'});
+            data.addColumn({type:'string', role:'style'});
+                
+                var userGroup;
+            
+            
+              
+            var nodes = analyticsData.getElementsByTagName('Row');
+            
+            
+            function getRandomColor() {
+            
+    var letters = '0123456789ABCDEF'.split('');
+    var color = 'color:';
+  
+  
+    for (var i = 0; i < 6; i++ ) {
+        color += letters[Math.floor(Math.random() * 16)];
+   }
+    return color;
+  
+}
+            
+            
+                      
+            $(analyticsData).find("Row").each(function(i1, row) {
+                name = "";
+                
+                if (($(row).find(nameColumn) != null) && ($(row).find(nameColumn).text().trim() != "")) {
+                  name = $(row).find(nameColumn).text();
+                annote = $(row).find(dataColumn).text();
+                barcolor = getRandomColor();
+                  data.addRows([
+                                 [name, parseInt($(row).find(dataColumn).text()),annote,barcolor]
+                               ]);
+                }
+              
+			  
+			  });
+			  
+	
+				 
+              var options = {
+                "title" : tableProperties.title,
+                "titleTextStyle" : {
+                      color: "333333",
+                      fontName: "Arial",
+                      fontSize: 18
+                  },
+                "width" : 680,
+                        "height" : 520,
+                        "legend" : "none",
+						
+                        "backgroundColor" : "#FFFFFF",
+                "pointSize":5,
+                "hAxis":{
+                textStyle:{"fontSize":12},},
+                vAxis: {
+                maxValue:"200",
+                },
+                
+                
+              "annotations":{
+                alwaysOutside: true,
+                stem:{color:"transparent"}
+                
+                }
+                
+
+              };
+
+              var chart;
+            
+
+              
+              if (tableStyle == 1) {
+                options = {
+                  "title" : tableProperties.title,
+                  				  
+				  "titleTextStyle" : {
+                        color: "333333",
+                        fontName: "Arial",
+                        fontSize: 18,
+                    },
+                          "width" : 600,
+                          "height" : 400,
+                          "legend" : "{position: 'labeled', textStyle: {color: 'blue', fontSize: 12}}",
+						  "backgroundColor" : "#FFFFFF",
+                       
+						  "pieSliceText":"value",
+						  "sliceVisibilityThreshold": 0,
+						
+						  
+				
+                
+						  
+                };
+			
+                console.log("Pie Chart");
+				 
+				 
+
+                
+                chart = new google.visualization.PieChart(document.getElementById(tableName));
+                
+              } else if (tableStyle == 2) {
+                
+           
+              
+              
+                chart = new google.visualization.ColumnChart(document.getElementById(tableName));
+                
+              } else if (tableStyle == 3) {
+                console.log("Area Chart");
+
+                chart = new google.visualization.AreaChart(document.getElementById(tableName));
+                
+              } else if (tableStyle == 4) {
+                console.log("Bar Chart");
+             
+              
+
+                chart = new google.visualization.BarChart(document.getElementById(tableName));
+              }
+                  else if (tableStyle == 5) {
+                console.log("line Chart");
+             
+              
+
+                chart = new google.visualization.LineChart(document.getElementById(tableName));
+              }
+			  
+			  else if (tableStyle == 6) {
+                options = {
+                  "title" : tableProperties.title,
+                  	'colors' : ["transparent"],			  
+				"tooltip":{"trigger": "none"},			 
+				 "titleTextStyle" : {
+                        color: "333333",
+                        fontName: "Arial",
+                        fontSize: 18,
+                    },
+                          "width" : 480,
+                          "height" : 360,
+                          "legend" : {"position": "none", "textStyle": {"color": 'blue', "fontSize": 12},},
+						  "backgroundColor" : "#FFFFFF",
+                       
+						  "pieSliceText":"value",
+						  "pieSliceTextStyle": {
+						  "fontSize":52,
+						  "color":"#333333",
+						  },
+						  "sliceVisibilityThreshold": 0, //hides slices and pie to produce a single value total
+						
+					"annotations": {
+    "textStyle": {
+      "fontSize": 52, // Set your desired font size, this sets the large single total value to be displayed
+      // You can also set other text styles here, like color, fontName, etc.
+    },
+  },	  
+				
+                
+						  
+                };
+			
+                console.log("Pie Chart");
+				 
+				 
+
+                
+                chart = new google.visualization.PieChart(document.getElementById(tableName));
+                
+              };
+
+              
+                     chart.draw(data, options);            
+          },
+            
+            error: function(jqXHR, textStatus, errorThrown) {
+            alert("Something is not working boss...");
+          }
+        }); 
+      }
+
+          
+          function startDrawing() {
+            getResults(
+            "%2Fshared%2FWalla%20Walla%20University%2FReports%2Ffullfillment%2FPhysical%20Items%20by%20Media%20Type",
+            "PImediatype",
+            1,
+            "Column2",
+            "Column3",
+            {
+             title : "Total Physical Items by Type",
+             //nameColumnTitle : "Major",
+             //dataColumnTitle : "Total"
+            }
+          );
+             getResults(
+            "%2Fshared%2FWalla%20Walla%20University%2FReports%2Ffullfillment%2FPhysical%20Items%20by%20Library",
+            "PIbylibrary",
+            1,
+            "Column1",
+            "Column3",
+            {
+             title : "Total Physical Items by Library",
+             //nameColumnTitle : "Major",
+             //dataColumnTitle : "Total"
+            }
+          );
+		              getResults(
+            "%2Fshared%2FWalla%20Walla%20University%2FReports%2Ffullfillment%2FPhysical%20Items%20Total",
+            "PItotal",
+            6,
+            "Column1",
+			"Column2",
+            
+            {
+             title : "Total Physical Items",
+             //nameColumnTitle : "Major",
+             //dataColumnTitle : "Total"
+            }
+			
+          );
+		
+		        
+          }
+    </script>
+<style>
+  .googlechartdiv {
+  
+  width: 680px;
+  margin: auto;
+  float: left;}
+    .googlechartdivtotal {
+  
+  width: 480px;
+  margin: auto;
+  float: left;}
+</style>
+
+    <div class="mainbody">
+    
+  <div id="PItotal" class="googlechartdivtotal"></div>
+	    <div id="totalItems"></div>
+		
+    
+    <div id="PImediatype" class="googlechartdiv"></div>
+      <br />
+    <div id="PIbylibrary" class="googlechartdiv"></div><br />
+	
+	
+
+    </div>
+    
+    <script>
+    $(document).ready(function () {
+        $("div[data-includeHTML]").each(function () {                
+            $(this).load($(this).attr("data-includeHTML"));
+        });
+	
+    });
+</script>

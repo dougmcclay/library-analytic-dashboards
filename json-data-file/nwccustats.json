@@ -1,0 +1,84 @@
+[
+	{
+		"Year": "2016",
+		"Searches": "284503",
+		"FulltextArticles": "190755",
+		"FTE": "1754",
+		"SearchesFTE": "162",
+		"FulltextFTE": "109",
+		"SuccessRatio": "0.67"
+	},
+	{
+		"Year": "2017",
+		"Searches": "301828",
+		"FulltextArticles": "325614",
+		"FTE": "1816",
+		"SearchesFTE": "166",
+		"FulltextFTE": "179",
+		"SuccessRatio": "1.08"
+	},
+	{
+		"Year": "2018",
+		"Searches": "393164",
+		"FulltextArticles": "181759",
+		"FTE": "1745",
+		"SearchesFTE": "225",
+		"FulltextFTE": "104",
+		"SuccessRatio": "0.46"
+	},
+	{
+		"Year": "2019",
+		"Searches": "343738",
+		"FulltextArticles": "135458",
+		"FTE": "1784",
+		"SearchesFTE": "193",
+		"FulltextFTE": "76",
+		"SuccessRatio": "0.39"
+	},
+	{
+		"Year": "2020",
+		"Searches": "258188",
+		"FulltextArticles": "84087",
+		"FTE": "1772",
+		"SearchesFTE": "146",
+		"FulltextFTE": "47",
+		"SuccessRatio": "0.33"
+	},
+	{
+		"Year": "2021",
+		"Searches": "276938",
+		"FulltextArticles": "64749",
+		"FTE": "1338",
+		"SearchesFTE": "207",
+		"FulltextFTE": "48",
+		"SuccessRatio": "0.23"
+	},
+	{
+		"Year": "2022",
+		"Searches": "123415",
+		"FulltextArticles": "53329",
+		"FTE": "1488",
+		"SearchesFTE": "83",
+		"FulltextFTE": "36",
+		"SuccessRatio": "0.43"
+	},		
+	{
+		"Year": "2023",
+		"Searches": "275227",
+		"FulltextArticles": "116254",
+		"FTE": "1447",
+		"SearchesFTE": "190",
+		"FulltextFTE": "80",
+		"SuccessRatio": "0.42"
+	},
+	{
+		"Year": "2024",
+		"Searches": "59252",
+		"FulltextArticles": "37689",
+		"FTE": "1357",
+		"SearchesFTE": "44",
+		"FulltextFTE": "28",
+		"SuccessRatio": "0.63"
+	}
+
+]

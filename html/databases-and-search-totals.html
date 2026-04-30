@@ -1,0 +1,95 @@
+//this loads data from a json xml file, and not from ex libris api		
+        
+        <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+		
+		
+<script>
+// load the visualization library from Google and set a listener
+google.load("visualization", "1", {packages:["corechart"]});
+google.setOnLoadCallback(drawChart);
+google.setOnLoadCallback(drawFTEChart);
+
+
+
+function drawChart () {
+    $.ajax({
+        //https://www.wallawalla.edu/fileadmin/user_upload/Library/files/jsonstats/
+		url: "https://www.wallawalla.edu/fileadmin/user_upload/Library/files/jsonstats/nwccustats.json", //data file that is loaded
+        dataType: "json",
+        
+        //creates google chart data table
+        success: function (jsonData) {
+            var data = new google.visualization.DataTable();
+            // assumes "word" is a string and "count" is a number
+             data.addColumn('string', 'Year');
+            data.addColumn('number', 'Searches');
+			data.addColumn({type:'string', role:'annotation'});
+			data.addColumn('number', 'Full-Text Articles');
+			data.addColumn({type:'string', role:'annotation'});
+			
+		
+			
+			
+//parses data from json xml
+            for (var i = 0; i < jsonData.length; i++) {
+                data.addRow([jsonData[i].Year, parseInt(jsonData[i].Searches), jsonData[i].Searches, parseInt(jsonData[i].FulltextArticles), jsonData[i].FulltextArticles]);
+            }
+			console.log(jsonData);
+console.log(data);
+//sets chart options          
+var options = {
+  pointSize: 5,
+       width: 960,
+        height: 520,
+        legend: { position: 'top', maxLines: 3 },
+        bar: { groupWidth: '100%' },
+        
+     };
+            var chart = new google.visualization.LineChart(document.getElementById('linechart')); //creates chart and loads in the div by Id
+            chart.draw(data, options); //runs the function to draw chart
+        }
+    });
+};
+
+function drawFTEChart () {
+    $.ajax({
+        //https://www.wallawalla.edu/fileadmin/user_upload/Library/files/jsonstats/
+		url: "https://www.wallawalla.edu/fileadmin/user_upload/Library/files/jsonstats/nwccustats.json",
+        dataType: "json",
+        success: function (jsonFTEData) {
+            
+            var FTEdata = new google.visualization.DataTable();
+            // assumes "word" is a string and "count" is a number
+             FTEdata.addColumn('string', 'Year');
+			
+            FTEdata.addColumn('number', 'Searches per FTE');
+			FTEdata.addColumn({type:'string', role:'annotation'});
+			FTEdata.addColumn('number', 'Full-Text Articles per FTE');
+			FTEdata.addColumn({type:'string', role:'annotation'});
+			
+		
+			
+			
+
+            for (var i = 0; i < jsonFTEData.length; i++) {
+                FTEdata.addRow([jsonFTEData[i].Year, parseInt(jsonFTEData[i].SearchesFTE), jsonFTEData[i].SearchesFTE, parseInt(jsonFTEData[i].FulltextFTE), jsonFTEData[i].FulltextFTE]);
+            }
+
+           var FTEoptions = {
+        
+ pointSize:5,
+       width: 960,
+        height: 520,
+        legend: { position: 'top', maxLines: 3 },
+        bar: { groupWidth: '100%' },
+        
+     };
+            var chart = new google.visualization.LineChart(document.getElementById('linechartFTE'));
+            chart.draw(FTEdata, FTEoptions);
+        }
+    });
+};
+
+</script>
+<div id="linechart"></div>
+<div id="linechartFTE"></div>
