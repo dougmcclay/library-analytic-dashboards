@@ -30,3 +30,5 @@ This will also enable the displaying for what columns are holding what type of i
 I cleaned up the files and also added notes to top-10-by-major.html. These notes should be the same accross all the files but I am lazy.
 
 databases-and-search-totals.html uses the json-data-file -> nwccustats.json. This is a simple format json xml file that I have manually updated with stats from the nwccu and later the acrl/iped reports. 
+
+12-2026 - removed apikey to load from env due to increasing levels of AI hacking across the web. Usage of the reading of the API was increasing every day by a couple thousand, was unusually activity. Even though it was only reading, any exposed API Key for AI would be more dangerous. Not sure if the code will work to load the key in the header from the env file since I no longer have an active ex libris environment to test in and no longer work with their systems. 
